@@ -90,6 +90,10 @@ What I take from this:
 
 ## Limitations
 
+- **Correction, 17 December 2026.** The Claude calls on this page went through a Claude Code account that adds its own
+  standing instructions to every request, on top of the prompt shown here. They ask for caution and for checking
+  things. This page did not say so before. It affects only the agent's answers, for measured and predicted expression
+  alike. The image-model results are not affected.
 - One section, one image model, low-resolution patches, a linear head. A fine-tuned or
   pathology-specific encoder at full resolution should do better.
 - The reference answers are themselves computed from markers on measured data. They are not
