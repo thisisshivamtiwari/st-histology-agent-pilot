@@ -101,6 +101,50 @@ What I take from this:
 - 20 templated questions, one run each, with no repeats to estimate agent variance.
 - The clarity split was chosen after the fact.
 
+## Follow-up, 24 December 2026
+
+The results above are unchanged. This section is the plan for the two gaps named in Limitations: one
+tissue section, and one agent run per question. Nothing has been run yet.
+
+### Plan (written 24 Dec, before running)
+
+**Questions.**
+1. Does the histology-to-expression signal hold on a second section, and does a model trained on one
+   section read expression from another?
+2. Is the 13 Dec agent result stable when the same 20 questions are asked again, and does "about as
+   well on predicted as on measured expression" survive the repeats?
+
+**Gate first.** Rebuilding the deleted caches must reproduce the 13 Dec numbers (blocked-CV median r
+0.19 and 14 genes above 0.3) before anything new is scored. If it doesn't, I'll report that and stop.
+
+**Part A, second section.** 10x Visium adult mouse brain, sagittal posterior (H&E,
+`scanpy.datasets.visium_sge("V1_Mouse_Brain_Sagittal_Posterior")`), with the same pipeline: hires H&E
+patches of 2 spot diameters, frozen DINOv2 ViT-S/14, PCA 128, RidgeCV.
+- Within the new section: 6 x 6 spatially blocked CV on its own top 50 highly variable genes; median r
+  and genes above 0.3 and 0.5, against 0.19 / 14 / 0 on the coronal section.
+- Across sections: train on every coronal spot, predict the sagittal section, for the 13 Dec genes that
+  are measured in both; median r. Patches are not colour-normalised between sections, and the hires
+  scale differs, so this is a hard test.
+
+**Part B, agent repeats.** The same 20 questions, tools, prompt and 6-turn limit on the original
+section, run 2 more times in each condition (measured and predicted), so 3 runs per question per
+condition with the 13 Dec run. About 400 Haiku calls. Measures: top-1 and top-2 accuracy per run
+(mean and range), how often the agent picks the same top cluster across the 3 runs, and the paired
+measured-minus-predicted difference per question.
+
+**What counts as a failure**, fixed now:
+1. The signal doesn't replicate: blocked-CV median r on the new section is below 0.10.
+2. It doesn't transfer: cross-section median r is 0.05 or below.
+3. "As well on predicted as on measured" doesn't hold: mean top-1 accuracy over the 3 runs is more than
+   3 of 20 lower on predicted than on measured.
+4. The agent is too unstable to read: in the measured condition it picks the same top cluster in all 3
+   runs for fewer than 10 of the 20 questions.
+
+Any of these will be reported as it is. **Schedule.** The image-model steps need memory this 8 GB Mac
+doesn't have while another overnight job runs, so Part A runs from the night of 25/26 Dec, 23:00 to
+06:55 UK only. The agent calls in Part B are light and run with it. The Claude calls go through the
+same account as before (correction note in Limitations). The agent is not run on the new section.
+
 ## Reproduce
 
 ```bash
