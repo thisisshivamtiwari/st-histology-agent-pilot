@@ -145,6 +145,14 @@ doesn't have while another overnight job runs, so Part A runs from the night of 
 06:55 UK only. The agent calls in Part B are light and run with it. The Claude calls go through the
 same account as before (correction note in Limitations). The agent is not run on the new section.
 
+**Scripts (25 Dec, still nothing scored).** `scripts/v2_gate.py` checks the rebuilt caches against the 13 Dec numbers and
+also requires the same 14 clusters and the same reference ranking for all 20 cell types, so the repeats ask exactly the
+13 Dec questions. `scripts/v2_section.py` is Part A, `scripts/v2_analyze.py` is Part B, and `scripts/v2_night.sh` runs them
+in that order and stops at the gate if it fails. `predict.py` and `agent_prep.py` now take `ST_OUT` and `agent.py` takes a run
+tag, so nothing new is written over the 13 Dec files. A dry run of `v2_analyze.py` on copies of the 13 Dec runs gave back
+8/20 and 7/20, as it should. One detail I got wrong in the plan: the hires scales are almost the same (0.170 coronal, 0.172
+sagittal), so the cross-section test is hard because of staining and anatomy, not scale.
+
 ## Reproduce
 
 ```bash
@@ -154,6 +162,15 @@ cd scripts
 ../.venv/bin/python embed.py && ../.venv/bin/python predict.py && ../.venv/bin/python agent_prep.py
 ../.venv/bin/python agent.py measured && ../.venv/bin/python agent.py predicted   # needs the Claude Code CLI
 ../.venv/bin/python figures.py
+```
+
+Follow-up (needs `cache/dinov2_emb.npy` from `embed.py`; the second section comes from
+`https://cf.10xgenomics.com/samples/spatial-exp/1.0.0/V1_Mouse_Brain_Sagittal_Posterior/`, the
+`_filtered_feature_bc_matrix.h5` and `_spatial.tar.gz` files, unpacked into `_raw/sagittal_posterior/` as
+`filtered_feature_bc_matrix.h5` and `spatial/`):
+
+```bash
+scripts/v2_night.sh   # gate -> v2_section.py -> agent.py <cond> r2|r3 -> v2_analyze.py; results in results/v2/
 ```
 
 ## Licence
