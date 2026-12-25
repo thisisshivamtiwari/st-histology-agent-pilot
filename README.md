@@ -164,10 +164,10 @@ cd scripts
 ../.venv/bin/python figures.py
 ```
 
-Follow-up (needs `cache/dinov2_emb.npy` from `embed.py`; the second section comes from
-`https://cf.10xgenomics.com/samples/spatial-exp/1.0.0/V1_Mouse_Brain_Sagittal_Posterior/`, the
-`_filtered_feature_bc_matrix.h5` and `_spatial.tar.gz` files, unpacked into `_raw/sagittal_posterior/` as
-`filtered_feature_bc_matrix.h5` and `spatial/`):
+Follow-up (needs `cache/dinov2_emb.npy` from `embed.py`). The second section is two 10x files, saved into
+`_raw/sagittal_posterior/` as `filtered_feature_bc_matrix.h5` and an unpacked `spatial/` folder:
+- https://cf.10xgenomics.com/samples/spatial-exp/1.0.0/V1_Mouse_Brain_Sagittal_Posterior/V1_Mouse_Brain_Sagittal_Posterior_filtered_feature_bc_matrix.h5
+- https://cf.10xgenomics.com/samples/spatial-exp/1.0.0/V1_Mouse_Brain_Sagittal_Posterior/V1_Mouse_Brain_Sagittal_Posterior_spatial.tar.gz
 
 ```bash
 scripts/v2_night.sh   # gate -> v2_section.py -> agent.py <cond> r2|r3 -> v2_analyze.py; results in results/v2/
