@@ -1,0 +1,24 @@
+{
+ "predict": {
+  "ok": true,
+  "dec13": {
+   "median_r": 0.19,
+   "n_r_gt_0_3": 14,
+   "n_r_gt_0_5": 0
+  },
+  "rebuilt": {
+   "median_r": 0.19,
+   "n_r_gt_0_3": 14,
+   "n_r_gt_0_5": 0
+  },
+  "same_genes": true
+ },
+ "agent_world": {
+  "ok": true,
+  "clusters_dec13": 14,
+  "clusters_rebuilt": 14,
+  "same_markers": true,
+  "ranking_differs_for": []
+ },
+ "ok": true
+}

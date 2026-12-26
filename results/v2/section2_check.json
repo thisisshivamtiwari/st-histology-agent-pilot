@@ -1,0 +1,33 @@
+{
+ "note": "post hoc: min_cells=5 gene filter as in the coronal object, then top-50 HVGs, 6x6 blocked CV",
+ "genes_kept": 17668,
+ "within_blocked": {
+  "genes": 50,
+  "median_r": 0.063,
+  "n_r_gt_0_3": 2,
+  "n_r_gt_0_5": 0
+ },
+ "top5": [
+  [
+   "Tbata",
+   0.41
+  ],
+  [
+   "Cpne4",
+   0.34
+  ],
+  [
+   "Muc3a",
+   0.25
+  ],
+  [
+   "Cort",
+   0.249
+  ],
+  [
+   "Guf1",
+   0.197
+  ]
+ ],
+ "overlap_with_unfiltered_hvgs": 42
+}

@@ -8,7 +8,7 @@ cd "$(dirname "$0")/.." || exit 1
 export PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin" TZ=Europe/London
 unset CLAUDECODE CLAUDE_CODE_ENTRYPOINT
 PY=.venv/bin/python; LOCK=/Applications/Softwares/portfolio/.heavy.lock
-mkdir -p results/v2; STATUS=results/v2/night.status
+mkdir -p results/v2; STATUS="$PWD/results/v2/night.status"  # absolute: the script cd's into scripts/ later
 say() { echo "$(date '+%F %T') $*"; echo "$(date '+%F %T') $*" > "$STATUS"; }
 
 say "waiting (pid $$)"

@@ -1,0 +1,388 @@
+{
+ "agent": {
+  "measured": {
+   "top1_per_run": {
+    "r1 (13 Dec)": 8,
+    "r2": 10,
+    "r3": 10
+   },
+   "top1_mean": 9.33,
+   "top1_range": [
+    8,
+    10
+   ],
+   "top2_per_run": {
+    "r1 (13 Dec)": 9,
+    "r2": 12,
+    "r3": 13
+   },
+   "top2_mean": 11.33,
+   "no_answer_per_run": {
+    "r1 (13 Dec)": 2,
+    "r2": 1,
+    "r3": 1
+   },
+   "same_top_pick_all_3_runs": 13,
+   "correct_runs_per_question": {
+    "Interneurons": 0,
+    "Neurons": 0,
+    "Oligodendrocytes": 3,
+    "Cajal-Retzius cells": 0,
+    "Microglia": 0,
+    "Astrocytes": 2,
+    "Ependymal cells": 3,
+    "Neural stem/precursor cells": 3,
+    "Neuroblasts": 3,
+    "Immature neurons": 3,
+    "Pyramidal cells": 0,
+    "Oligodendrocyte progenitor cells": 3,
+    "Tanycytes": 0,
+    "Neuroendocrine cells": 0,
+    "Choroid plexus cells": 3,
+    "Dopaminergic neurons": 0,
+    "Meningeal cells": 3,
+    "GABAergic neurons": 0,
+    "Radial glia cells": 0,
+    "Glutaminergic neurons": 2
+   },
+   "picks": {
+    "Interneurons": [
+     10,
+     13,
+     10
+    ],
+    "Neurons": [
+     null,
+     12,
+     11
+    ],
+    "Oligodendrocytes": [
+     5,
+     5,
+     5
+    ],
+    "Cajal-Retzius cells": [
+     2,
+     2,
+     2
+    ],
+    "Microglia": [
+     5,
+     5,
+     5
+    ],
+    "Astrocytes": [
+     5,
+     6,
+     6
+    ],
+    "Ependymal cells": [
+     4,
+     4,
+     4
+    ],
+    "Neural stem/precursor cells": [
+     4,
+     4,
+     4
+    ],
+    "Neuroblasts": [
+     10,
+     10,
+     10
+    ],
+    "Immature neurons": [
+     10,
+     10,
+     10
+    ],
+    "Pyramidal cells": [
+     12,
+     12,
+     12
+    ],
+    "Oligodendrocyte progenitor cells": [
+     5,
+     5,
+     5
+    ],
+    "Tanycytes": [
+     null,
+     1,
+     null
+    ],
+    "Neuroendocrine cells": [
+     11,
+     1,
+     1
+    ],
+    "Choroid plexus cells": [
+     4,
+     4,
+     4
+    ],
+    "Dopaminergic neurons": [
+     2,
+     2,
+     2
+    ],
+    "Meningeal cells": [
+     6,
+     6,
+     6
+    ],
+    "GABAergic neurons": [
+     13,
+     13,
+     13
+    ],
+    "Radial glia cells": [
+     5,
+     null,
+     5
+    ],
+    "Glutaminergic neurons": [
+     8,
+     11,
+     11
+    ]
+   },
+   "calls": 324,
+   "cost_usd": 0.524
+  },
+  "predicted": {
+   "top1_per_run": {
+    "r1 (13 Dec)": 7,
+    "r2": 7,
+    "r3": 6
+   },
+   "top1_mean": 6.67,
+   "top1_range": [
+    6,
+    7
+   ],
+   "top2_per_run": {
+    "r1 (13 Dec)": 10,
+    "r2": 10,
+    "r3": 8
+   },
+   "top2_mean": 9.33,
+   "no_answer_per_run": {
+    "r1 (13 Dec)": 2,
+    "r2": 1,
+    "r3": 1
+   },
+   "same_top_pick_all_3_runs": 13,
+   "correct_runs_per_question": {
+    "Interneurons": 0,
+    "Neurons": 1,
+    "Oligodendrocytes": 3,
+    "Cajal-Retzius cells": 0,
+    "Microglia": 0,
+    "Astrocytes": 0,
+    "Ependymal cells": 3,
+    "Neural stem/precursor cells": 0,
+    "Neuroblasts": 0,
+    "Immature neurons": 3,
+    "Pyramidal cells": 0,
+    "Oligodendrocyte progenitor cells": 3,
+    "Tanycytes": 0,
+    "Neuroendocrine cells": 0,
+    "Choroid plexus cells": 3,
+    "Dopaminergic neurons": 0,
+    "Meningeal cells": 3,
+    "GABAergic neurons": 0,
+    "Radial glia cells": 1,
+    "Glutaminergic neurons": 0
+   },
+   "picks": {
+    "Interneurons": [
+     null,
+     1,
+     1
+    ],
+    "Neurons": [
+     10,
+     7,
+     5
+    ],
+    "Oligodendrocytes": [
+     5,
+     5,
+     5
+    ],
+    "Cajal-Retzius cells": [
+     2,
+     2,
+     2
+    ],
+    "Microglia": [
+     5,
+     5,
+     5
+    ],
+    "Astrocytes": [
+     5,
+     5,
+     5
+    ],
+    "Ependymal cells": [
+     4,
+     4,
+     4
+    ],
+    "Neural stem/precursor cells": [
+     2,
+     2,
+     2
+    ],
+    "Neuroblasts": [
+     5,
+     5,
+     5
+    ],
+    "Immature neurons": [
+     10,
+     10,
+     10
+    ],
+    "Pyramidal cells": [
+     12,
+     null,
+     1
+    ],
+    "Oligodendrocyte progenitor cells": [
+     5,
+     5,
+     5
+    ],
+    "Tanycytes": [
+     1,
+     6,
+     1
+    ],
+    "Neuroendocrine cells": [
+     1,
+     1,
+     null
+    ],
+    "Choroid plexus cells": [
+     4,
+     4,
+     4
+    ],
+    "Dopaminergic neurons": [
+     null,
+     2,
+     2
+    ],
+    "Meningeal cells": [
+     6,
+     6,
+     6
+    ],
+    "GABAergic neurons": [
+     13,
+     13,
+     13
+    ],
+    "Radial glia cells": [
+     2,
+     6,
+     5
+    ],
+    "Glutaminergic neurons": [
+     1,
+     1,
+     1
+    ]
+   },
+   "calls": 317,
+   "cost_usd": 0.511
+  }
+ },
+ "paired_measured_minus_predicted_correct_runs": {
+  "Interneurons": 0,
+  "Neurons": -1,
+  "Oligodendrocytes": 0,
+  "Cajal-Retzius cells": 0,
+  "Microglia": 0,
+  "Astrocytes": 2,
+  "Ependymal cells": 0,
+  "Neural stem/precursor cells": 3,
+  "Neuroblasts": 3,
+  "Immature neurons": 0,
+  "Pyramidal cells": 0,
+  "Oligodendrocyte progenitor cells": 0,
+  "Tanycytes": 0,
+  "Neuroendocrine cells": 0,
+  "Choroid plexus cells": 0,
+  "Dopaminergic neurons": 0,
+  "Meningeal cells": 0,
+  "GABAergic neurons": 0,
+  "Radial glia cells": -1,
+  "Glutaminergic neurons": 2
+ },
+ "paired_summary": {
+  "measured_better": 4,
+  "predicted_better": 2,
+  "equal": 14
+ },
+ "failure_lines": {
+  "f3_predicted_more_than_3_lower": false,
+  "f4_measured_same_pick_all_3_below_10": false
+ },
+ "mean_top1_gap_measured_minus_predicted": 2.66,
+ "gate": {
+  "predict": {
+   "ok": true,
+   "dec13": {
+    "median_r": 0.19,
+    "n_r_gt_0_3": 14,
+    "n_r_gt_0_5": 0
+   },
+   "rebuilt": {
+    "median_r": 0.19,
+    "n_r_gt_0_3": 14,
+    "n_r_gt_0_5": 0
+   },
+   "same_genes": true
+  },
+  "agent_world": {
+   "ok": true,
+   "clusters_dec13": 14,
+   "clusters_rebuilt": 14,
+   "same_markers": true,
+   "ranking_differs_for": []
+  },
+  "ok": true
+ },
+ "section2_summary": {
+  "section": "V1_Mouse_Brain_Sagittal_Posterior",
+  "spots": 3353,
+  "hires_scalef": 0.17211704,
+  "spot_diameter_px": 15.4,
+  "within_blocked": {
+   "genes": 50,
+   "median_r": 0.084,
+   "n_r_gt_0_3": 2,
+   "n_r_gt_0_5": 0
+  },
+  "cross_from_coronal": {
+   "genes": 49,
+   "median_r": 0.049,
+   "n_r_gt_0_3": 0,
+   "n_r_gt_0_5": 0
+  },
+  "cross_genes_dropped": {
+   "not_in_both": [],
+   "no_expression": [
+    "Ces1d"
+   ]
+  },
+  "failure_lines": {
+   "within_median_below_0_10": true,
+   "cross_median_at_or_below_0_05": true
+  }
+ }
+}

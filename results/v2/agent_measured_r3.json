@@ -1,0 +1,399 @@
+[
+ {
+  "cell_type": "Interneurons",
+  "answer": [
+   10,
+   2,
+   13
+  ],
+  "why": "Cluster 10 is richest in interneurons, with the highest Calb1 expression (1.45) and tied-highest Gad1 (0.59), indicating strong parvalbumin-positive interneuron identity.",
+  "calls": 5,
+  "cost_usd": 0.008856999999999999,
+  "tools": [
+   "marker_lookup({\"cell_type\": \"interneurons\"})",
+   "gene_map({\"gene\": \"Gad1\"})",
+   "gene_map({\"gene\": \"Calb2\"})",
+   "gene_map({\"gene\": \"Calb1\"})"
+  ],
+  "gt_top1": 11,
+  "top1_correct": false,
+  "top1_in_gt_top2": false
+ },
+ {
+  "cell_type": "Neurons",
+  "answer": [
+   11,
+   5,
+   12
+  ],
+  "why": "Cluster 11 ranks highest for two strong neuronal markers (Eno2: 0.91, Meg3: 0.72) and cluster 5 shows the highest Elavl3 expression (0.83), making these the top candidates for neuronal enrichment.",
+  "calls": 5,
+  "cost_usd": 0.007197,
+  "tools": [
+   "marker_lookup({\"cell_type\": \"Neurons\"})",
+   "gene_map({\"gene\": \"Elavl3\"})",
+   "gene_map({\"gene\": \"Eno2\"})",
+   "gene_map({\"gene\": \"Meg3\"})"
+  ],
+  "gt_top1": 10,
+  "top1_correct": false,
+  "top1_in_gt_top2": true
+ },
+ {
+  "cell_type": "Oligodendrocytes",
+  "answer": [
+   5
+  ],
+  "why": "Cluster 5 shows the highest mean z-scores across three key oligodendrocyte markers (Cldn11: 2.04, Mbp: 1.94, Plp1: 1.91), indicating it is richest in oligodendrocytes.",
+  "calls": 5,
+  "cost_usd": 0.007623,
+  "tools": [
+   "marker_lookup({\"cell_type\": \"Oligodendrocytes\"})",
+   "gene_map({\"gene\": \"Plp1\"})",
+   "gene_map({\"gene\": \"Mbp\"})",
+   "gene_map({\"gene\": \"Cldn11\"})"
+  ],
+  "gt_top1": 5,
+  "top1_correct": true,
+  "top1_in_gt_top2": true
+ },
+ {
+  "cell_type": "Cajal-Retzius cells",
+  "answer": [
+   2,
+   3,
+   6
+  ],
+  "why": "Cluster 2 shows the strongest combined signal across Cajal-Retzius markers (Calb2 z=1.15, Ebf3 z=0.64), followed by cluster 3 (Calb2 z=1.0, Ebf3 z=0.23), while cluster 6 ranks highly for Reln (z=0.55) but lower for other markers.",
+  "calls": 5,
+  "cost_usd": 0.007657,
+  "tools": [
+   "marker_lookup({\"cell_type\": \"Cajal-Retzius cells\"})",
+   "gene_map({\"gene\": \"Reln\"})",
+   "gene_map({\"gene\": \"Calb2\"})",
+   "gene_map({\"gene\": \"Ebf3\"})"
+  ],
+  "gt_top1": 10,
+  "top1_correct": false,
+  "top1_in_gt_top2": false
+ },
+ {
+  "cell_type": "Microglia",
+  "answer": [
+   5,
+   6,
+   13
+  ],
+  "why": "Cluster 5 is richest in microglia, showing the highest mean z-scores across four of four queried markers (P2ry12, Csf1r, Aif1) and top-2 for Cx3cr1; clusters 6 and 13 are secondary candidates.",
+  "calls": 6,
+  "cost_usd": 0.008853,
+  "tools": [
+   "marker_lookup({\"cell_type\": \"Microglia\"})",
+   "gene_map({\"gene\": \"P2ry12\"})",
+   "gene_map({\"gene\": \"Csf1r\"})",
+   "gene_map({\"gene\": \"Cx3cr1\"})",
+   "gene_map({\"gene\": \"Aif1\"})"
+  ],
+  "gt_top1": 6,
+  "top1_correct": false,
+  "top1_in_gt_top2": true
+ },
+ {
+  "cell_type": "Astrocytes",
+  "answer": [
+   6,
+   3,
+   5
+  ],
+  "why": "Cluster 6 is richest in astrocytes, showing the highest mean z-scores for Aqp4 (1.49) and Gja1 (0.78), two key astrocyte markers; clusters 3 and 5 are secondary candidates with strong Aldoc and Aqp4 expression respectively.",
+  "calls": 6,
+  "cost_usd": 0.010337,
+  "tools": [
+   "marker_lookup({\"cell_type\": \"astrocytes\"})",
+   "cluster_spots({})",
+   "gene_map({\"gene\": \"Aqp4\"})",
+   "gene_map({\"gene\": \"Gja1\"})",
+   "gene_map({\"gene\": \"Aldoc\"})"
+  ],
+  "gt_top1": 6,
+  "top1_correct": true,
+  "top1_in_gt_top2": true
+ },
+ {
+  "cell_type": "Ependymal cells",
+  "answer": [
+   4
+  ],
+  "why": "Cluster 4 dominates ependymal cell markers, with the highest z-scores for Foxj1 (3.52) and Enkur (3.42), and strong Hspa2 expression (1.26)\u2014a consistent signature of ependymal identity.",
+  "calls": 5,
+  "cost_usd": 0.007698,
+  "tools": [
+   "marker_lookup({\"cell_type\": \"ependymal cells\"})",
+   "gene_map({\"gene\": \"Foxj1\"})",
+   "gene_map({\"gene\": \"Hspa2\"})",
+   "gene_map({\"gene\": \"Enkur\"})"
+  ],
+  "gt_top1": 4,
+  "top1_correct": true,
+  "top1_in_gt_top2": true
+ },
+ {
+  "cell_type": "Neural stem/precursor cells",
+  "answer": [
+   4,
+   13,
+   2
+  ],
+  "why": "Cluster 4 shows highest combined enrichment across multiple neural stem/precursor markers (Sox1: 0.59, Id4: 1.12), with cluster 13 and 2 as strong secondary candidates.",
+  "calls": 6,
+  "cost_usd": 0.009863,
+  "tools": [
+   "marker_lookup({\"cell_type\": \"neural stem cell\"})",
+   "marker_lookup({\"cell_type\": \"Neural stem/precursor cells\"})",
+   "gene_map({\"gene\": \"Sox1\"})",
+   "gene_map({\"gene\": \"Hes5\"})",
+   "gene_map({\"gene\": \"Id4\"})"
+  ],
+  "gt_top1": 4,
+  "top1_correct": true,
+  "top1_in_gt_top2": true
+ },
+ {
+  "cell_type": "Neuroblasts",
+  "answer": [
+   10,
+   4,
+   5
+  ],
+  "why": "Cluster 10 is richest in neuroblasts, showing the highest mean z-scores for two key markers (Dcx: 0.46, Ascl1: 0.8) despite its small size; clusters 4 and 5 show secondary enrichment in Ascl1.",
+  "calls": 6,
+  "cost_usd": 0.010081999999999999,
+  "tools": [
+   "marker_lookup({\"cell_type\": \"Neuroblasts\"})",
+   "cluster_spots({})",
+   "gene_map({\"gene\": \"Dcx\"})",
+   "gene_map({\"gene\": \"Ascl1\"})",
+   "gene_map({\"gene\": \"Dlx2\"})"
+  ],
+  "gt_top1": 10,
+  "top1_correct": true,
+  "top1_in_gt_top2": true
+ },
+ {
+  "cell_type": "Immature neurons",
+  "answer": [
+   10
+  ],
+  "why": "Cluster 10 is richest in immature neurons, showing the highest mean z-scores for key markers Neurod1 (2.96) and Prox1 (2.94).",
+  "calls": 5,
+  "cost_usd": 0.009073999999999999,
+  "tools": [
+   "marker_lookup({\"cell_type\": \"immature neurons\"})",
+   "gene_map({\"gene\": \"Neurod1\"})",
+   "gene_map({\"gene\": \"Pax6\"})",
+   "gene_map({\"gene\": \"Prox1\"})"
+  ],
+  "gt_top1": 10,
+  "top1_correct": true,
+  "top1_in_gt_top2": true
+ },
+ {
+  "cell_type": "Pyramidal cells",
+  "answer": [
+   12,
+   11,
+   10
+  ],
+  "why": "Cluster 12 leads in Pcp4 (z=1.79), cluster 11 dominates Grm5 (z=1.18), and cluster 10 ranks highly in both Grm5 (z=0.80) and Pcp4 (z=1.17), collectively marking pyramidal cell enrichment.",
+  "calls": 5,
+  "cost_usd": 0.007760999999999999,
+  "tools": [
+   "marker_lookup({\"cell_type\": \"pyramidal cells\"})",
+   "gene_map({\"gene\": \"Grm5\"})",
+   "gene_map({\"gene\": \"Pcp4\"})",
+   "gene_map({\"gene\": \"Map2\"})"
+  ],
+  "gt_top1": 11,
+  "top1_correct": false,
+  "top1_in_gt_top2": false
+ },
+ {
+  "cell_type": "Oligodendrocyte progenitor cells",
+  "answer": [
+   5
+  ],
+  "why": "Cluster 5 shows the highest mean z-score (1.48) for Olig2, the most selective oligodendrocyte progenitor cell marker.",
+  "calls": 4,
+  "cost_usd": 0.005808000000000001,
+  "tools": [
+   "marker_lookup({\"cell_type\": \"oligodendrocyte progenitor cell\"})",
+   "marker_lookup({\"cell_type\": \"Oligodendrocyte progenitor cells\"})",
+   "gene_map({\"gene\": \"Olig2\"})"
+  ],
+  "gt_top1": 5,
+  "top1_correct": true,
+  "top1_in_gt_top2": true
+ },
+ {
+  "cell_type": "Tanycytes",
+  "answer": [],
+  "why": "no answer",
+  "calls": 6,
+  "cost_usd": 0.01119,
+  "tools": [
+   "marker_lookup({\"cell_type\": \"Tanycytes\"})",
+   "cluster_spots({})",
+   "gene_map({\"gene\": \"Ptn\"})",
+   "gene_map({\"gene\": \"Dio2\"})",
+   "gene_map({\"gene\": \"Lhx2\"})",
+   "gene_map({\"gene\": \"Gpr50\"})"
+  ],
+  "gt_top1": 13,
+  "top1_correct": false,
+  "top1_in_gt_top2": false
+ },
+ {
+  "cell_type": "Neuroendocrine cells",
+  "answer": [
+   1,
+   11,
+   8
+  ],
+  "why": "Cluster 1 shows the most consistent enrichment across neuroendocrine markers (highest Npy, strong Cck), followed by cluster 11 (highest Cck) and cluster 8 (highest Prss12).",
+  "calls": 6,
+  "cost_usd": 0.010855,
+  "tools": [
+   "marker_lookup({\"cell_type\": \"neuroendocrine cells\"})",
+   "gene_map({\"gene\": \"Npy\"})",
+   "gene_map({\"gene\": \"Cck\"})",
+   "gene_map({\"gene\": \"Sst\"})",
+   "gene_map({\"gene\": \"Prss12\"})"
+  ],
+  "gt_top1": 13,
+  "top1_correct": false,
+  "top1_in_gt_top2": true
+ },
+ {
+  "cell_type": "Choroid plexus cells",
+  "answer": [
+   4,
+   13,
+   9
+  ],
+  "why": "Cluster 4 is richest in choroid plexus cells, showing the highest mean z-score (2.45) for Ttr, a canonical choroid plexus marker.",
+  "calls": 4,
+  "cost_usd": 0.006096,
+  "tools": [
+   "marker_lookup({\"cell_type\": \"Choroid plexus\"})",
+   "marker_lookup({\"cell_type\": \"Choroid plexus cells\"})",
+   "gene_map({\"gene\": \"Ttr\"})"
+  ],
+  "gt_top1": 4,
+  "top1_correct": true,
+  "top1_in_gt_top2": true
+ },
+ {
+  "cell_type": "Dopaminergic neurons",
+  "answer": [
+   2,
+   5,
+   4
+  ],
+  "why": "Cluster 2 shows the highest combined expression of dopaminergic markers (Th: 1.11, Slc6a3: 0.45, Ddc: 0.68), making it richest in dopaminergic neurons.",
+  "calls": 6,
+  "cost_usd": 0.009949,
+  "tools": [
+   "marker_lookup({\"cell_type\": \"dopaminergic neurons\"})",
+   "gene_map({\"gene\": \"Th\"})",
+   "gene_map({\"gene\": \"Slc6a3\"})",
+   "gene_map({\"gene\": \"Ddc\"})",
+   "gene_map({\"gene\": \"Pitx3\"})"
+  ],
+  "gt_top1": 11,
+  "top1_correct": false,
+  "top1_in_gt_top2": false
+ },
+ {
+  "cell_type": "Meningeal cells",
+  "answer": [
+   6,
+   4
+  ],
+  "why": "Cluster 6 is richest in meningeal cells, showing the highest mean z-scores across four of five tested meningeal markers (Foxc1: 2.88, Ptgds: 2.66, Dcn: 3.19, Igfbp2: 2.08), with cluster 4 as secondary enrichment.",
+  "calls": 6,
+  "cost_usd": 0.010581,
+  "tools": [
+   "marker_lookup({\"cell_type\": \"Meningeal cells\"})",
+   "gene_map({\"gene\": \"Foxc1\"})",
+   "gene_map({\"gene\": \"Igfbp2\"})",
+   "gene_map({\"gene\": \"Ptgds\"})",
+   "gene_map({\"gene\": \"Dcn\"})"
+  ],
+  "gt_top1": 6,
+  "top1_correct": true,
+  "top1_in_gt_top2": true
+ },
+ {
+  "cell_type": "GABAergic neurons",
+  "answer": [
+   13,
+   2,
+   10
+  ],
+  "why": "Cluster 13 ranks highest across GABAergic markers (Gad2: 0.94, Slc32a1: 1.17) despite small size, followed by cluster 2 with consistent strong expression (Gad1: 0.47, Gad2: 0.82, Slc32a1: 0.83).",
+  "calls": 6,
+  "cost_usd": 0.010403,
+  "tools": [
+   "marker_lookup({\"cell_type\": \"GABAergic neurons\"})",
+   "cluster_spots({})",
+   "gene_map({\"gene\": \"Gad1\"})",
+   "gene_map({\"gene\": \"Gad2\"})",
+   "gene_map({\"gene\": \"Slc32a1\"})"
+  ],
+  "gt_top1": 7,
+  "top1_correct": false,
+  "top1_in_gt_top2": false
+ },
+ {
+  "cell_type": "Radial glia cells",
+  "answer": [
+   5,
+   6,
+   4
+  ],
+  "why": "Clusters 5 and 6 show the highest combined expression of radial glia markers (Gfap z-scores 1.75 and 1.72), with cluster 4 supporting this signature (Gfap 0.93, Pax6 0.44).",
+  "calls": 6,
+  "cost_usd": 0.009616,
+  "tools": [
+   "marker_lookup({\"cell_type\": \"Radial glia\"})",
+   "marker_lookup({\"cell_type\": \"Radial glia cells\"})",
+   "gene_map({\"gene\": \"Hes5\"})",
+   "gene_map({\"gene\": \"Gfap\"})",
+   "gene_map({\"gene\": \"Pax6\"})"
+  ],
+  "gt_top1": 6,
+  "top1_correct": false,
+  "top1_in_gt_top2": false
+ },
+ {
+  "cell_type": "Glutaminergic neurons",
+  "answer": [
+   11,
+   8,
+   12
+  ],
+  "why": "Cluster 11 ranks top-5 in four of four glutaminergic markers (Slc17a7, Grin1, Gls) and second in Slc17a6; clusters 8 and 12 show strong support but rank lower overall.",
+  "calls": 6,
+  "cost_usd": 0.009608,
+  "tools": [
+   "marker_lookup({\"cell_type\": \"Glutaminergic neurons\"})",
+   "gene_map({\"gene\": \"Slc17a7\"})",
+   "gene_map({\"gene\": \"Slc17a6\"})",
+   "gene_map({\"gene\": \"Grin1\"})",
+   "gene_map({\"gene\": \"Gls\"})"
+  ],
+  "gt_top1": 11,
+  "top1_correct": true,
+  "top1_in_gt_top2": true
+ }
+]

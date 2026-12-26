@@ -1,0 +1,28 @@
+{
+ "section": "V1_Mouse_Brain_Sagittal_Posterior",
+ "spots": 3353,
+ "hires_scalef": 0.17211704,
+ "spot_diameter_px": 15.4,
+ "within_blocked": {
+  "genes": 50,
+  "median_r": 0.084,
+  "n_r_gt_0_3": 2,
+  "n_r_gt_0_5": 0
+ },
+ "cross_from_coronal": {
+  "genes": 49,
+  "median_r": 0.049,
+  "n_r_gt_0_3": 0,
+  "n_r_gt_0_5": 0
+ },
+ "cross_genes_dropped": {
+  "not_in_both": [],
+  "no_expression": [
+   "Ces1d"
+  ]
+ },
+ "failure_lines": {
+  "within_median_below_0_10": true,
+  "cross_median_at_or_below_0_05": true
+ }
+}
