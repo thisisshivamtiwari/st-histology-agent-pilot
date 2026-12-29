@@ -12,6 +12,8 @@ Histopathology"*. Her group's recent benchmark of foundation models for single-c
 transcriptomics (Chen et al., arXiv:2607.17227, 2026) found that no model wins everywhere, so I
 started with the plainest image baseline.
 
+> **Follow-up at a glance (24 to 26 Dec), and it tempers the result below.** On a second Visium section (sagittal posterior) the same frozen DINOv2 pipeline gave a blocked-CV median r of 0.08, and a model trained on the coronal section reached 0.05 on it, so the 0.19 below is a one-section number. Over three runs of the same 20 questions, the agent averaged 9.3 of 20 with measured expression and 6.7 with predicted. See [Follow-up](#follow-up-24-december-2026).
+
 ## Data and setup
 
 - **Section.** The 10x Visium adult mouse brain H&E section distributed with squidpy: 2,688 spots
