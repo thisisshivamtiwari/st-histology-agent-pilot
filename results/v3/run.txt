@@ -1,0 +1,160 @@
+/Applications/Softwares/portfolio/st-histology-agent-pilot/scripts/v3_encoders.py:41: FutureWarning: The function read_visium is deprecated and will be removed in the future. Use :func:`squidpy.read.visium` instead.
+  s = sc.read_visium(ROOT / "_raw" / "sagittal_posterior"); s.var_names_make_unique()
+/Applications/Softwares/portfolio/st-histology-agent-pilot/.venv/lib/python3.12/site-packages/scanpy/readwrite.py:249: UserWarning: Variable names are not unique. To make them unique, call `.var_names_make_unique`.
+  adata = adata.copy()
+coronal (2688, 18078) hires (2000, 1921, 3) full (11757, 11291, 3)
+sagittal (3353, 31053) hires (1998, 2000, 3) full (11607, 11620, 3)
+alignment {'coronal': 0.9908, 'sagittal': 0.9842}
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/223 [00:00<?, ?it/s]Loading weights: 100%|██████████| 223/223 [00:00<00:00, 28807.74it/s]
+embedded A coronal (2688, 768)
+Loading weights:   0%|          | 0/223 [00:00<?, ?it/s]Loading weights: 100%|██████████| 223/223 [00:00<00:00, 15241.33it/s]
+embedded A sagittal (3353, 768)
+A {"encoder": "facebook/dinov2-small", "image": "hires", "stain": "none", "coronal_blocked": {"genes": 50, "median_r": 0.19, "n_r_gt_0_3": 14, "n_r_gt_0_5": 0}, "sagittal_blocked": {"genes": 50, "median_r": 0.084, "n_r_gt_0_3": 2, "n_r_gt_0_5": 0}, "cross": {"genes": 49, "median_r": 0.049, "n_r_gt_0_3": 0, "n_r_gt_0_5": 0}, "secondary": {"cross49_det10": {"genes": 20, "median_r": 0.152, "n_r_gt_0_3": 0, "n_r_gt_0_5": 0}, "cross_shared_hvg50": {"genes": 50, "median_r": 0.158, "n_r_gt_0_3": 5, "n_r_gt_0_5": 0}}}
+Loading weights:   0%|          | 0/223 [00:00<?, ?it/s]Loading weights: 100%|██████████| 223/223 [00:00<00:00, 16960.97it/s]
+embedded B coronal (2688, 768)
+Loading weights:   0%|          | 0/223 [00:00<?, ?it/s]Loading weights: 100%|██████████| 223/223 [00:00<00:00, 22092.49it/s]
+embedded B sagittal (3353, 768)
+B {"encoder": "facebook/dinov2-small", "image": "full", "stain": "none", "coronal_blocked": {"genes": 50, "median_r": 0.246, "n_r_gt_0_3": 19, "n_r_gt_0_5": 0}, "sagittal_blocked": {"genes": 50, "median_r": 0.097, "n_r_gt_0_3": 3, "n_r_gt_0_5": 0}, "cross": {"genes": 49, "median_r": 0.032, "n_r_gt_0_3": 1, "n_r_gt_0_5": 0}, "secondary": {"cross49_det10": {"genes": 20, "median_r": 0.126, "n_r_gt_0_3": 1, "n_r_gt_0_5": 0}, "cross_shared_hvg50": {"genes": 50, "median_r": 0.126, "n_r_gt_0_3": 2, "n_r_gt_0_5": 0}}}
+[transformers] `ViTImageProcessor` requires torchvision (not installed); falling back to `ViTImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `ViTImageProcessorPil` directly to silence this warning.
+Loading weights:   0%|          | 0/200 [00:00<?, ?it/s]Loading weights: 100%|██████████| 200/200 [00:00<00:00, 15773.99it/s]
+embedded C coronal (2688, 1536)
+Loading weights:   0%|          | 0/200 [00:00<?, ?it/s]Loading weights: 100%|██████████| 200/200 [00:00<00:00, 13492.58it/s]
+embedded C sagittal (3353, 1536)
+C {"encoder": "owkin/phikon", "image": "full", "stain": "none", "coronal_blocked": {"genes": 50, "median_r": 0.328, "n_r_gt_0_3": 26, "n_r_gt_0_5": 3}, "sagittal_blocked": {"genes": 50, "median_r": 0.111, "n_r_gt_0_3": 6, "n_r_gt_0_5": 0}, "cross": {"genes": 49, "median_r": 0.013, "n_r_gt_0_3": 0, "n_r_gt_0_5": 0}, "secondary": {"cross49_det10": {"genes": 20, "median_r": 0.029, "n_r_gt_0_3": 0, "n_r_gt_0_5": 0}, "cross_shared_hvg50": {"genes": 50, "median_r": 0.064, "n_r_gt_0_3": 3, "n_r_gt_0_5": 1}}}
+Loading weights:   0%|          | 0/200 [00:00<?, ?it/s]Loading weights: 100%|██████████| 200/200 [00:00<00:00, 13922.77it/s]
+embedded D coronal (2688, 1536)
+Loading weights:   0%|          | 0/200 [00:00<?, ?it/s]Loading weights: 100%|██████████| 200/200 [00:00<00:00, 12981.84it/s]
+embedded D sagittal (3353, 1536)
+D {"encoder": "owkin/phikon", "image": "full", "stain": "reinhard_to_coronal", "coronal_blocked": {"genes": 50, "median_r": 0.327, "n_r_gt_0_3": 26, "n_r_gt_0_5": 3}, "sagittal_blocked": {"genes": 50, "median_r": 0.113, "n_r_gt_0_3": 6, "n_r_gt_0_5": 0}, "cross": {"genes": 49, "median_r": 0.026, "n_r_gt_0_3": 1, "n_r_gt_0_5": 0}, "secondary": {"cross49_det10": {"genes": 20, "median_r": 0.053, "n_r_gt_0_3": 1, "n_r_gt_0_5": 0}, "cross_shared_hvg50": {"genes": 50, "median_r": 0.082, "n_r_gt_0_3": 6, "n_r_gt_0_5": 0}}}
+Loading weights:   0%|          | 0/223 [00:00<?, ?it/s]Loading weights: 100%|██████████| 223/223 [00:00<00:00, 13151.62it/s]
+embedded E coronal (2688, 768)
+Loading weights:   0%|          | 0/223 [00:00<?, ?it/s]Loading weights: 100%|██████████| 223/223 [00:00<00:00, 13927.10it/s]
+embedded E sagittal (3353, 768)
+E {"encoder": "facebook/dinov2-small", "image": "full", "stain": "reinhard_to_coronal", "coronal_blocked": {"genes": 50, "median_r": 0.246, "n_r_gt_0_3": 20, "n_r_gt_0_5": 0}, "sagittal_blocked": {"genes": 50, "median_r": 0.099, "n_r_gt_0_3": 4, "n_r_gt_0_5": 0}, "cross": {"genes": 49, "median_r": 0.03, "n_r_gt_0_3": 2, "n_r_gt_0_5": 0}, "secondary": {"cross49_det10": {"genes": 20, "median_r": 0.137, "n_r_gt_0_3": 2, "n_r_gt_0_5": 0}, "cross_shared_hvg50": {"genes": 50, "median_r": 0.143, "n_r_gt_0_3": 3, "n_r_gt_0_5": 0}}}
+{
+ "lines": {
+  "1_within_sagittal_best_CD_below_0_10": false,
+  "2_cross_best_CD_at_or_below_0_05": true,
+  "3_stain_gain_below_0_02_both": true,
+  "4_C_coronal_gain_over_A_below_0_02": false
+ },
+ "comparisons": {
+  "B-A": {
+   "coronal": {
+    "diff": 0.056,
+    "ci95": [
+     -0.006,
+     0.1
+    ]
+   },
+   "sagittal": {
+    "diff": 0.013,
+    "ci95": [
+     -0.008,
+     0.031
+    ]
+   },
+   "cross": {
+    "diff": -0.017,
+    "ci95": [
+     -0.05,
+     0.016
+    ]
+   }
+  },
+  "C-A": {
+   "coronal": {
+    "diff": 0.137,
+    "ci95": [
+     0.053,
+     0.193
+    ]
+   },
+   "sagittal": {
+    "diff": 0.028,
+    "ci95": [
+     0.015,
+     0.055
+    ]
+   },
+   "cross": {
+    "diff": -0.036,
+    "ci95": [
+     -0.083,
+     -0.004
+    ]
+   }
+  },
+  "C-B": {
+   "coronal": {
+    "diff": 0.081,
+    "ci95": [
+     0.023,
+     0.115
+    ]
+   },
+   "sagittal": {
+    "diff": 0.015,
+    "ci95": [
+     0.0,
+     0.041
+    ]
+   },
+   "cross": {
+    "diff": -0.019,
+    "ci95": [
+     -0.071,
+     0.003
+    ]
+   }
+  },
+  "D-C": {
+   "coronal": {
+    "diff": -0.001,
+    "ci95": [
+     -0.002,
+     0.001
+    ]
+   },
+   "sagittal": {
+    "diff": 0.002,
+    "ci95": [
+     -0.01,
+     0.008
+    ]
+   },
+   "cross": {
+    "diff": 0.013,
+    "ci95": [
+     -0.002,
+     0.031
+    ]
+   }
+  },
+  "E-B": {
+   "coronal": {
+    "diff": 0.0,
+    "ci95": [
+     -0.002,
+     0.003
+    ]
+   },
+   "sagittal": {
+    "diff": 0.002,
+    "ci95": [
+     -0.007,
+     0.012
+    ]
+   },
+   "cross": {
+    "diff": -0.002,
+    "ci95": [
+     -0.013,
+     0.026
+    ]
+   }
+  }
+ }
+}
+EXIT=0

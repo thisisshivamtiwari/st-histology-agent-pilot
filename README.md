@@ -13,6 +13,8 @@ transcriptomics (Chen et al., arXiv:2607.17227, 2026) found that no model wins e
 started with the plainest image baseline.
 
 > **Follow-up at a glance (24 to 26 Dec), and it tempers the result below.** On a second Visium section (sagittal posterior) the same frozen DINOv2 pipeline gave a blocked-CV median r of 0.08, and a model trained on the coronal section reached 0.05 on it, so the 0.19 below is a one-section number. Over three runs of the same 20 questions, the agent averaged 9.3 of 20 with measured expression and 6.7 with predicted. See [Follow-up](#follow-up-24-december-2026).
+>
+> **Follow-up 2 (2 Jan 2027).** A pathology encoder (Phikon) on full-resolution patches raised the coronal blocked-CV median r from 0.19 to 0.33 and the sagittal one from 0.08 to 0.11, but transfer across sections got no better (0.03), and stain matching changed almost nothing. See [Follow-up 2](#follow-up-2-2-january-2027).
 
 ## Data and setup
 
@@ -258,6 +260,62 @@ don't fit the TIFF and I stop. (b) Configuration A must give back the old number
 Each line will be reported as it comes out. No Claude calls in this follow-up; everything runs locally, overnight
 (started 2 Jan about 03:10 UK).
 
+### Results (run 2 Jan 2027, about 03:00 to 03:20 UK)
+
+**Two of four failure lines were hit.** A pathology encoder at full resolution reads clearly more expression from the
+stain *within* a section, on the coronal section especially. It does not help across sections at all (it does slightly
+worse there), and stain matching changes almost nothing. So the 25 Dec cross-section failure is not explained by the
+encoder, the resolution or the staining. That partly contradicts my 26 Dec guess, which listed stain normalisation as a
+likely reason.
+
+**Gates: both passed.** Full-resolution TIFF against the stored hires image: grey-level r 0.991 (coronal) and 0.984
+(sagittal). Configuration A gave back the old numbers exactly: 0.19 with 14 genes above 0.3, 0.084 within and 0.049
+across (`results/v3/gate.json`).
+
+| id | encoder, image, stain | coronal blocked: median r (r > 0.3) | sagittal blocked | coronal -> sagittal |
+|---|---|---|---|---|
+| A | DINOv2-S, hires, none | 0.190 (14) | 0.084 (2) | 0.049 (0) |
+| B | DINOv2-S, full, none | 0.246 (19) | 0.097 (3) | 0.032 (1) |
+| C | Phikon, full, none | **0.328 (26)**, 3 genes above 0.5 | 0.111 (6) | 0.013 (0) |
+| D | Phikon, full, Reinhard | 0.327 (26) | **0.113 (6)** | 0.026 (1) |
+| E | DINOv2-S, full, Reinhard | 0.246 (20) | 0.099 (4) | 0.030 (2) |
+
+![encoders](results/v3/encoders.png)
+
+Differences in median r, with 95% bootstrap intervals over genes (`results/v3/summary.json`):
+
+| comparison | coronal | sagittal | cross |
+|---|---|---|---|
+| B - A (resolution, DINOv2) | +0.056 (-0.006 to +0.100) | +0.013 (-0.008 to +0.031) | -0.017 (-0.050 to +0.016) |
+| C - A (Phikon full vs old setup) | +0.137 (+0.053 to +0.193) | +0.028 (+0.015 to +0.055) | -0.036 (-0.083 to -0.004) |
+| C - B (encoder, both full) | +0.081 (+0.023 to +0.115) | +0.015 (0.000 to +0.041) | -0.019 (-0.071 to +0.003) |
+| D - C (stain, Phikon) | -0.001 | +0.002 (-0.010 to +0.008) | +0.013 (-0.002 to +0.031) |
+| E - B (stain, DINOv2) | 0.000 | +0.002 (-0.007 to +0.012) | -0.002 (-0.013 to +0.026) |
+
+Failure lines:
+1. Better of C and D below 0.10 within the sagittal section: **not hit, just.** 0.113, against 0.084 before. It is a small
+   gain (+0.028, interval +0.015 to +0.055), and the second section is still far weaker than the first.
+2. Better of C and D at or below 0.05 across sections: **hit.** 0.026, lower than the old setup's 0.049.
+3. Stain matching gains less than 0.02 across sections, for both encoders: **hit.** +0.013 with Phikon, -0.002 with
+   DINOv2, and both intervals include zero.
+4. C less than 0.02 above A on the coronal section: **not hit.** 0.328 against 0.190, 26 genes above 0.3 against 14.
+
+Secondary cross test (not a failure line): with genes detected in at least 10% of spots in both sections, transfer is
+better for every configuration, and best for the old DINOv2 hires setup: median r 0.15 on the 20 such genes among the 49,
+and 0.16 on the top 50 coronal variable genes among all genes that pass the filter. Phikon is at 0.03 to 0.08 there. So
+which genes are asked about matters more for transfer than the image model, and the pathology features that help within
+a section seem to carry section-specific detail that doesn't travel.
+
+**What this changes.** The 13 Dec 0.19 was a floor for a single section, as I said then: a pathology encoder at full
+resolution gets 0.33 on the same split. But transfer between sections is the harder and more useful problem, and neither
+a better encoder nor simple stain matching moves it. The next steps I'd try are training on several sections rather than
+one, and choosing genes that are actually expressed in both tissues before judging transfer.
+
+**Limits of this run.** Phikon was trained on human tumour tissue, not mouse brain. One split, no tuning of the head, no
+repeats of the embedding (it is deterministic). Reinhard matching of the coronal section to its own statistics is not an
+exact identity (round trip through LAB, stats from a downsampled copy), which is why C and D differ by 0.001 on coronal.
+The secondary gene sets were defined in the plan only loosely; I report both versions I ran.
+
 ## Reproduce
 
 ```bash
@@ -279,7 +337,16 @@ scripts/v2_night.sh   # gate -> v2_section.py -> agent.py <cond> r2|r3 -> v2_ana
 .venv/bin/python scripts/v2_section_check.py   # post-hoc gene-filter check on Part A
 ```
 
+Follow-up 2 also needs the two full-resolution TIFFs, saved as `_raw/fullres/coronal.tif` and `_raw/fullres/sagittal.tif`:
+- https://cf.10xgenomics.com/samples/spatial-exp/1.1.0/V1_Adult_Mouse_Brain/V1_Adult_Mouse_Brain_image.tif
+- https://cf.10xgenomics.com/samples/spatial-exp/1.0.0/V1_Mouse_Brain_Sagittal_Posterior/V1_Mouse_Brain_Sagittal_Posterior_image.tif
+
+```bash
+uv pip install --python .venv/bin/python squidpy tifffile imagecodecs scikit-image
+.venv/bin/python scripts/v3_encoders.py && .venv/bin/python scripts/v3_figure.py   # results in results/v3/ (about 20 min on an M-series Mac)
+```
+
 ## Licence
 
-MIT for the code. The Visium dataset (10x Genomics, via squidpy), PanglaoDB and DINOv2 are under
+MIT for the code. The Visium datasets (10x Genomics), PanglaoDB, DINOv2 and Phikon (Owkin) are under
 their own licences.

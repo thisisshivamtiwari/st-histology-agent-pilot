@@ -1,0 +1,44 @@
+{
+ "alignment": {
+  "coronal": 0.9908,
+  "sagittal": 0.9842
+ },
+ "reproduce_A": {
+  "encoder": "facebook/dinov2-small",
+  "image": "hires",
+  "stain": "none",
+  "coronal_blocked": {
+   "genes": 50,
+   "median_r": 0.19,
+   "n_r_gt_0_3": 14,
+   "n_r_gt_0_5": 0
+  },
+  "sagittal_blocked": {
+   "genes": 50,
+   "median_r": 0.084,
+   "n_r_gt_0_3": 2,
+   "n_r_gt_0_5": 0
+  },
+  "cross": {
+   "genes": 49,
+   "median_r": 0.049,
+   "n_r_gt_0_3": 0,
+   "n_r_gt_0_5": 0
+  },
+  "secondary": {
+   "cross49_det10": {
+    "genes": 20,
+    "median_r": 0.152,
+    "n_r_gt_0_3": 0,
+    "n_r_gt_0_5": 0
+   },
+   "cross_shared_hvg50": {
+    "genes": 50,
+    "median_r": 0.158,
+    "n_r_gt_0_3": 5,
+    "n_r_gt_0_5": 0
+   }
+  }
+ },
+ "ok": true
+}

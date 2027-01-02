@@ -1,0 +1,415 @@
+{
+ "configs": {
+  "A": {
+   "encoder": "facebook/dinov2-small",
+   "image": "hires",
+   "stain": "none",
+   "coronal_blocked": {
+    "genes": 50,
+    "median_r": 0.19,
+    "n_r_gt_0_3": 14,
+    "n_r_gt_0_5": 0
+   },
+   "sagittal_blocked": {
+    "genes": 50,
+    "median_r": 0.084,
+    "n_r_gt_0_3": 2,
+    "n_r_gt_0_5": 0
+   },
+   "cross": {
+    "genes": 49,
+    "median_r": 0.049,
+    "n_r_gt_0_3": 0,
+    "n_r_gt_0_5": 0
+   },
+   "secondary": {
+    "cross49_det10": {
+     "genes": 20,
+     "median_r": 0.152,
+     "n_r_gt_0_3": 0,
+     "n_r_gt_0_5": 0
+    },
+    "cross_shared_hvg50": {
+     "genes": 50,
+     "median_r": 0.158,
+     "n_r_gt_0_3": 5,
+     "n_r_gt_0_5": 0
+    }
+   }
+  },
+  "B": {
+   "encoder": "facebook/dinov2-small",
+   "image": "full",
+   "stain": "none",
+   "coronal_blocked": {
+    "genes": 50,
+    "median_r": 0.246,
+    "n_r_gt_0_3": 19,
+    "n_r_gt_0_5": 0
+   },
+   "sagittal_blocked": {
+    "genes": 50,
+    "median_r": 0.097,
+    "n_r_gt_0_3": 3,
+    "n_r_gt_0_5": 0
+   },
+   "cross": {
+    "genes": 49,
+    "median_r": 0.032,
+    "n_r_gt_0_3": 1,
+    "n_r_gt_0_5": 0
+   },
+   "secondary": {
+    "cross49_det10": {
+     "genes": 20,
+     "median_r": 0.126,
+     "n_r_gt_0_3": 1,
+     "n_r_gt_0_5": 0
+    },
+    "cross_shared_hvg50": {
+     "genes": 50,
+     "median_r": 0.126,
+     "n_r_gt_0_3": 2,
+     "n_r_gt_0_5": 0
+    }
+   }
+  },
+  "C": {
+   "encoder": "owkin/phikon",
+   "image": "full",
+   "stain": "none",
+   "coronal_blocked": {
+    "genes": 50,
+    "median_r": 0.328,
+    "n_r_gt_0_3": 26,
+    "n_r_gt_0_5": 3
+   },
+   "sagittal_blocked": {
+    "genes": 50,
+    "median_r": 0.111,
+    "n_r_gt_0_3": 6,
+    "n_r_gt_0_5": 0
+   },
+   "cross": {
+    "genes": 49,
+    "median_r": 0.013,
+    "n_r_gt_0_3": 0,
+    "n_r_gt_0_5": 0
+   },
+   "secondary": {
+    "cross49_det10": {
+     "genes": 20,
+     "median_r": 0.029,
+     "n_r_gt_0_3": 0,
+     "n_r_gt_0_5": 0
+    },
+    "cross_shared_hvg50": {
+     "genes": 50,
+     "median_r": 0.064,
+     "n_r_gt_0_3": 3,
+     "n_r_gt_0_5": 1
+    }
+   }
+  },
+  "D": {
+   "encoder": "owkin/phikon",
+   "image": "full",
+   "stain": "reinhard_to_coronal",
+   "coronal_blocked": {
+    "genes": 50,
+    "median_r": 0.327,
+    "n_r_gt_0_3": 26,
+    "n_r_gt_0_5": 3
+   },
+   "sagittal_blocked": {
+    "genes": 50,
+    "median_r": 0.113,
+    "n_r_gt_0_3": 6,
+    "n_r_gt_0_5": 0
+   },
+   "cross": {
+    "genes": 49,
+    "median_r": 0.026,
+    "n_r_gt_0_3": 1,
+    "n_r_gt_0_5": 0
+   },
+   "secondary": {
+    "cross49_det10": {
+     "genes": 20,
+     "median_r": 0.053,
+     "n_r_gt_0_3": 1,
+     "n_r_gt_0_5": 0
+    },
+    "cross_shared_hvg50": {
+     "genes": 50,
+     "median_r": 0.082,
+     "n_r_gt_0_3": 6,
+     "n_r_gt_0_5": 0
+    }
+   }
+  },
+  "E": {
+   "encoder": "facebook/dinov2-small",
+   "image": "full",
+   "stain": "reinhard_to_coronal",
+   "coronal_blocked": {
+    "genes": 50,
+    "median_r": 0.246,
+    "n_r_gt_0_3": 20,
+    "n_r_gt_0_5": 0
+   },
+   "sagittal_blocked": {
+    "genes": 50,
+    "median_r": 0.099,
+    "n_r_gt_0_3": 4,
+    "n_r_gt_0_5": 0
+   },
+   "cross": {
+    "genes": 49,
+    "median_r": 0.03,
+    "n_r_gt_0_3": 2,
+    "n_r_gt_0_5": 0
+   },
+   "secondary": {
+    "cross49_det10": {
+     "genes": 20,
+     "median_r": 0.137,
+     "n_r_gt_0_3": 2,
+     "n_r_gt_0_5": 0
+    },
+    "cross_shared_hvg50": {
+     "genes": 50,
+     "median_r": 0.143,
+     "n_r_gt_0_3": 3,
+     "n_r_gt_0_5": 0
+    }
+   }
+  }
+ },
+ "comparisons_median_diff_boot95": {
+  "B-A": {
+   "coronal": {
+    "diff": 0.056,
+    "ci95": [
+     -0.006,
+     0.1
+    ]
+   },
+   "sagittal": {
+    "diff": 0.013,
+    "ci95": [
+     -0.008,
+     0.031
+    ]
+   },
+   "cross": {
+    "diff": -0.017,
+    "ci95": [
+     -0.05,
+     0.016
+    ]
+   }
+  },
+  "C-A": {
+   "coronal": {
+    "diff": 0.137,
+    "ci95": [
+     0.053,
+     0.193
+    ]
+   },
+   "sagittal": {
+    "diff": 0.028,
+    "ci95": [
+     0.015,
+     0.055
+    ]
+   },
+   "cross": {
+    "diff": -0.036,
+    "ci95": [
+     -0.083,
+     -0.004
+    ]
+   }
+  },
+  "C-B": {
+   "coronal": {
+    "diff": 0.081,
+    "ci95": [
+     0.023,
+     0.115
+    ]
+   },
+   "sagittal": {
+    "diff": 0.015,
+    "ci95": [
+     0.0,
+     0.041
+    ]
+   },
+   "cross": {
+    "diff": -0.019,
+    "ci95": [
+     -0.071,
+     0.003
+    ]
+   }
+  },
+  "D-C": {
+   "coronal": {
+    "diff": -0.001,
+    "ci95": [
+     -0.002,
+     0.001
+    ]
+   },
+   "sagittal": {
+    "diff": 0.002,
+    "ci95": [
+     -0.01,
+     0.008
+    ]
+   },
+   "cross": {
+    "diff": 0.013,
+    "ci95": [
+     -0.002,
+     0.031
+    ]
+   }
+  },
+  "E-B": {
+   "coronal": {
+    "diff": 0.0,
+    "ci95": [
+     -0.002,
+     0.003
+    ]
+   },
+   "sagittal": {
+    "diff": 0.002,
+    "ci95": [
+     -0.007,
+     0.012
+    ]
+   },
+   "cross": {
+    "diff": -0.002,
+    "ci95": [
+     -0.013,
+     0.026
+    ]
+   }
+  }
+ },
+ "failure_lines_hit": {
+  "1_within_sagittal_best_CD_below_0_10": false,
+  "2_cross_best_CD_at_or_below_0_05": true,
+  "3_stain_gain_below_0_02_both": true,
+  "4_C_coronal_gain_over_A_below_0_02": false
+ },
+ "secondary_gene_sets": {
+  "shared_det10": 10529,
+  "cross49_det10": [
+   "Myoc",
+   "Igfbp2",
+   "Mgp",
+   "Alas2",
+   "Tagln",
+   "1500015O10Rik",
+   "Acta2",
+   "Vip",
+   "Spp1",
+   "Vwf",
+   "Rarres2",
+   "Npy",
+   "Dcn",
+   "Tac1",
+   "Ctgf",
+   "Ctxn3",
+   "Pomc",
+   "Cartpt",
+   "Spink8",
+   "Tac2"
+  ],
+  "shared_hvg50": [
+   "Sulf1",
+   "1500015O10Rik",
+   "Igfbp2",
+   "C1ql2",
+   "Myoc",
+   "Vim",
+   "Fibcd1",
+   "Nr4a2",
+   "Cd59a",
+   "Myl9",
+   "Cbln4",
+   "Col9a3",
+   "Alas2",
+   "Penk",
+   "Spp1",
+   "Col1a2",
+   "Tac1",
+   "Rarres2",
+   "Npy",
+   "Slc6a13",
+   "Vwf",
+   "Mgp",
+   "Tnnt1",
+   "Klk6",
+   "Vip",
+   "Ctgf",
+   "Dcn",
+   "Lyz2",
+   "Tac2",
+   "Enpp6",
+   "Cbln1",
+   "Calb2",
+   "Prkcd",
+   "Sncg",
+   "Tagln",
+   "Car12",
+   "Zic1",
+   "Spink8",
+   "Slc6a20a",
+   "Aebp1",
+   "Gpx3",
+   "Gfap",
+   "Ace",
+   "Crhbp",
+   "Cartpt",
+   "Pomc",
+   "Dlk1",
+   "Crip1",
+   "Ctxn3",
+   "Acta2"
+  ]
+ },
+ "stain_lab_stats": {
+  "coronal": {
+   "mean": [
+    48.05,
+    5.34,
+    -3.75
+   ],
+   "std": [
+    10.26,
+    10.55,
+    8.67
+   ]
+  },
+  "sagittal": {
+   "mean": [
+    65.35,
+    8.46,
+    -8.82
+   ],
+   "std": [
+    16.24,
+    12.35,
+    11.98
+   ]
+  }
+ }
+}
