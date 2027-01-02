@@ -211,6 +211,53 @@ the difference between measured and predicted expression as completely as the si
 shows up exactly where the question needs finer biology. The next honest step would be a pathology encoder at full
 resolution with stain normalisation, before any more agent work.
 
+## Follow-up 2, 2 January 2027
+
+The 13 Dec and 24 to 26 Dec results above stay as they are. The 26 Dec write-up ended on "the next honest step would be a
+pathology encoder at full resolution with stain normalisation". This section tests exactly that. This Mac now has 24 GB of
+memory, and the full-resolution H&E TIFFs for both sections downloaded (the 13 Dec machine failed on them).
+
+### Plan (written 2 Jan, before running)
+
+**Question.** The second section failed both lines on 25 Dec (within-section median r 0.08, across sections 0.05). Was that
+because of my choices (a general image model, blurry low-resolution patches, no stain matching), or does the signal at
+this level just not hold up on these sections?
+
+**Configurations.** Same spots, same genes, same patch size (2 spot diameters), same head (standardise, PCA 128, RidgeCV),
+same 6 x 6 blocked 5-fold CV. Only the image side changes:
+
+| id | encoder | image | stain |
+|---|---|---|---|
+| A | DINOv2 ViT-S/14 (general) | hires, about 0.17 x | none (the 13 Dec / 25 Dec setup) |
+| B | DINOv2 ViT-S/14 | full resolution | none |
+| C | Phikon ViT-B/16 (owkin/phikon, trained on human TCGA histology) | full resolution | none |
+| D | Phikon | full resolution | Reinhard, both sections matched to the coronal tissue colour statistics |
+| E | DINOv2 ViT-S/14 | full resolution | Reinhard, as D |
+
+Feature = [CLS, mean of patch tokens]. Phikon was trained on human tumour tissue, not mouse brain, so it is the nearest
+openly downloadable pathology encoder, not the right one.
+
+**Tests per configuration.** (1) coronal, blocked CV, the 13 Dec 50 genes; (2) sagittal posterior, blocked CV, the 25 Dec
+50 genes; (3) trained on all coronal spots, predicting the sagittal section, the 49 genes of the 25 Dec cross test. For
+each comparison between configurations I report the paired per-gene difference in r with a 95% bootstrap interval over
+genes (2,000 resamples). A secondary cross test, not a failure line: only genes detected in at least 10% of spots in both
+sections, to separate anatomy from image features.
+
+**Gates, before anything is compared.** (a) The full-resolution TIFF, shrunk to the hires scale, must line up with the
+hires image stored with each section (pixel correlation of the grey images above 0.9); otherwise the spot coordinates
+don't fit the TIFF and I stop. (b) Configuration A must give back the old numbers within 0.005: 0.19 and 14 genes above
+0.3 on the coronal section, 0.084 within and 0.049 across on the sagittal one.
+
+**What counts as a failure**, fixed now:
+1. The pathology encoder at full resolution doesn't rescue the second section: the better of C and D has a
+   within-sagittal median r below 0.10.
+2. It still doesn't transfer: the better of C and D has a cross-section median r of 0.05 or below.
+3. Stain matching does nothing: cross-section median r rises by less than 0.02 from C to D, and from B to E.
+4. No gain on the original section either: C's coronal median r is less than 0.02 above A's 0.19.
+
+Each line will be reported as it comes out. No Claude calls in this follow-up; everything runs locally, overnight
+(started 2 Jan about 03:10 UK).
+
 ## Reproduce
 
 ```bash
